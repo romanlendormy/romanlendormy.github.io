@@ -35,7 +35,7 @@ Note: with a free GitHub account, Pages only publishes from public repositories.
 
 ## To update later
 
-- CV: put the PDF at `assets/cv.pdf`, then in `index.html` replace the `Download CV` link's `aria-disabled="true" title="CV coming soon"` with `href="assets/cv.pdf" download`.
+- CV: served from `assets/cv.pdf` (replace that file to update it).
 - E-mail: change `data-u` / `data-d` on the `.js-mail` and `.js-mail-text` elements (the address is only assembled in the browser).
 
 ## Security
