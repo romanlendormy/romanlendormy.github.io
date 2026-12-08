@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Roman Lendormy — Machine learning &amp; combinatorial optimization</title>
 <meta name="description" content="Roman Lendormy, M.Sc. student at ENS Paris-Saclay (MVA) and École Polytechnique (X23). Machine learning, combinatorial optimization and generative models.">
@@ -58,18 +58,18 @@
 <section class="section" id="work">
 <div class="section-head">
 <h2>Selected <em>work</em></h2>
-<span class="aside">02 projects · interactive figures</span>
+<span class="aside">03 projects · interactive figures</span>
 </div>
 
 <article class="card feature" id="card-cc">
 <div class="feature-text">
-<h3>Learning Chance-Constrained Bounds</h3>
+<h3>Learning Lagrangian Bounds for Chance-Constrained Optimization</h3>
 <div>
 <div class="tagline">01 · ML FOR COMBINATORIAL OPTIMIZATION · 03 → 07 2026</div>
-<div class="subline">Research internship · <a href="https://corail-research.github.io/">CORAIL Research Group</a>, Polytechnique Montréal</div>
+<div class="subline">Research internship · <a href="https://corail-research.github.io/">CORAIL Research Group</a>, Polytechnique Montréal · with Quentin Cappart &amp; Louis-Martin Rousseau</div>
 </div>
-<p>Chance-constrained problems require constraints to hold with high probability rather than deterministically. Sampling scenarios from observations turns this stochastic problem into a deterministic one, which is easier to solve. We propose a general approach to solve any combinatorial chance-constrained problem with branch and bound. In our algorithm, bounds are derived from a Lagrangian decomposition over the scenarios, typically tightened through a sub-gradient ascent. We replace this expensive optimization with a graph neural network that predicts the multipliers in a single forward pass, trained self-supervised on the bound it induces, which remains valid regardless of the precision of the GNN. On the chance-constrained multi-dimensional knapsack: about 10× fewer explored nodes and up to 2× faster solving on the largest instances vs. a constraint-programming baseline.</p>
-<div class="chips"><span class="chip">GNN</span><span class="chip">Lagrangian decomposition</span><span class="chip">Branch &amp; bound</span><span class="chip hot">First-author paper in prep</span></div>
+<p>Chance-constrained problems require constraints to hold with high probability rather than deterministically. Sample average approximation turns them into deterministic problems where enough sampled scenarios must be satisfied, but the replicated scenario constraints make constraint-programming search expensive. We prune the search with upper bounds from a Lagrangian decomposition over the scenarios, and replace the costly iterative optimization of the multipliers with a graph neural network that predicts them, trained with a supervised initialization followed by self-supervised minimization of the bound. Prediction errors only weaken pruning: the bound stays valid and the search exact. On chance-constrained multi-dimensional knapsack and portfolio optimization: up to 12× and 703× fewer explored nodes, and up to 2.2× and 11.6× faster solving vs. a constraint-programming baseline.</p>
+<div class="chips"><span class="chip">GNN</span><span class="chip">Lagrangian decomposition</span><span class="chip">Constraint programming</span><span class="chip hot">First-author paper · under review</span></div>
 <span class="foot-link">Code &amp; preprint coming soon</span>
 </div>
 <div class="plate">
@@ -78,20 +78,37 @@
 </div>
 </article>
 
-<article class="card feature flip" id="card-shoe">
+<article class="card feature flip" id="card-amp">
 <div class="plate">
-<span class="plate-label">fig. — sketch → latent → shoe</span>
-<div class="shoe-stage"><canvas class="shoe-cv" id="shoe-cv" role="img" aria-label="A shoe sketch dissolving into points that reassemble into a generated shoe photo"></canvas></div>
+<span class="plate-label">fig. — target heading, AMP on locomotion data (blue: simulated, green: target, orange: velocity)</span>
+<div class="amp-stage"><video class="amp-vid" id="amp-vid" src="assets/video/amp-heading.mp4" poster="assets/img/amp-poster.jpg" width="448" height="536" muted loop playsinline preload="metadata" aria-label="Simulated humanoid running and turning to follow a changing target direction and speed"></video></div>
 </div>
+<div class="feature-text">
+<h3>Adversarial Motion Priors, reimplemented</h3>
+<div>
+<div class="tagline">02 · ROBOTICS · REINFORCEMENT LEARNING · 11 → 12 2026</div>
+<div class="subline">MVA robotics course project · with Antoine Thuillier</div>
+</div>
+<p>Reimplementation of AMP (Peng et al., SIGGRAPH 2021): a discriminator trained on unstructured motion-capture clips replaces the hand-written style reward of a simulated humanoid. We wrote PPO, the discriminator and two task environments, with 4096 humanoids simulated in parallel on one GPU. We reproduce the paper's trends — the style of the data limits which speeds the character reaches — and found that the discriminator exploits the smallest mocap defect.</p>
+<div class="chips"><span class="chip">PPO</span><span class="chip">Adversarial imitation</span><span class="chip">Physics simulation</span><span class="chip">Motion capture</span></div>
+<a class="foot-link" href="https://github.com/AntoineThuillier/mva-robotics-project">View repo ↗</a>
+</div>
+</article>
+
+<article class="card feature" id="card-shoe">
 <div class="feature-text">
 <h3>Sketch Me That Shoe</h3>
 <div>
-<div class="tagline">02 · GENERATIVE MODELS · COMPUTER VISION · 02 → 03 2026</div>
+<div class="tagline">03 · GENERATIVE MODELS · COMPUTER VISION · 02 → 03 2026</div>
 <div class="subline">Polytechnique course mini-project</div>
 </div>
 <p>Reimplements fine-grained sketch-based retrieval (Yu et al., CVPR 2016) and extends it to generation: a sketch mapper inverts sketches into StyleGAN2's W+ space, supervised by a photo-mapper teacher and the frozen retrieval network, with a pix2pix baseline for comparison. Every model was rebuilt and retrained from scratch.</p>
 <div class="chips"><span class="chip">StyleGAN2</span><span class="chip">GAN inversion</span><span class="chip">Knowledge distillation</span><span class="chip">FG-SBIR</span></div>
 <a class="foot-link" href="https://github.com/romanlendormy/sketch-me-that-shoe">View repo ↗</a>
+</div>
+<div class="plate">
+<span class="plate-label">fig. — sketch → latent → shoe</span>
+<div class="shoe-stage"><canvas class="shoe-cv" id="shoe-cv" role="img" aria-label="A shoe sketch dissolving into points that reassemble into a generated shoe photo"></canvas></div>
 </div>
 </article>
 </section>
@@ -140,7 +157,7 @@
 </div>
 <div class="timeline">
 <div class="tl-col"><div class="tl-title">EDUCATION</div><div class="tl-entry first"><span class="tl-date">2026 → now</span><div class="tl-body"><span class="tl-org">ENS Paris-Saclay</span><span class="tl-role">M.Sc. MVA — Mathematics, Vision, Learning</span><span class="tl-detail">Convex optimization, optimal transport, computer vision, robotics</span></div></div><div class="tl-entry"><span class="tl-date">2023 → now</span><div class="tl-body"><span class="tl-org">École Polytechnique</span><span class="tl-role">Engineering program (X23)</span><span class="tl-detail">Generalist curriculum, from mathematics to quantum physics · Master’s specialization in machine learning</span></div></div><div class="tl-entry"><span class="tl-date">2021 → 2023</span><div class="tl-body"><span class="tl-org">Lycée Hoche, Versailles</span><span class="tl-role">CPGE, mathematics &amp; computer science</span><span class="tl-detail">Two-year intensive preparation for the grandes écoles entrance exams · ranked 1st in class</span></div></div></div>
-<div class="tl-col"><div class="tl-title">EXPERIENCE</div><div class="tl-entry first"><span class="tl-date">03 → 07 2026</span><div class="tl-body"><span class="tl-org">CORAIL Research Group, Polytechnique Montréal</span><span class="tl-role">Research intern — ML for combinatorial optimization</span><span class="tl-detail">GNN-predicted Lagrangian bounds for chance-constrained branch &amp; bound · first-author paper in prep</span></div></div><div class="tl-entry"><span class="tl-date">06 → 09 2025</span><div class="tl-body"><span class="tl-org">Avencore, Paris</span><span class="tl-role">Junior consultant — industrial strategy</span><span class="tl-detail">Strategy redesign for a French defense &amp; aerospace leader · data analysis to standardize industrial parts for an energy client</span></div></div><div class="tl-entry"><span class="tl-date">06 → 07 2019</span><div class="tl-body"><span class="tl-org">CEA, Saclay</span><span class="tl-role">High-school research internship</span><span class="tl-detail">Visits of the SOLEIL synchrotron, the JWST mirror workshop and the NeuroSpin neuroimaging center</span></div></div></div>
+<div class="tl-col"><div class="tl-title">EXPERIENCE</div><div class="tl-entry first"><span class="tl-date">03 → 07 2026</span><div class="tl-body"><span class="tl-org">CORAIL Research Group, Polytechnique Montréal</span><span class="tl-role">Research intern — ML for combinatorial optimization</span><span class="tl-detail">GNN-predicted Lagrangian bounds for chance-constrained branch &amp; bound · first-author paper under review</span></div></div><div class="tl-entry"><span class="tl-date">06 → 09 2025</span><div class="tl-body"><span class="tl-org">Avencore, Paris</span><span class="tl-role">Junior consultant — industrial strategy</span><span class="tl-detail">Strategy redesign for a French defense &amp; aerospace leader · data analysis to standardize industrial parts for an energy client</span></div></div><div class="tl-entry"><span class="tl-date">06 → 07 2019</span><div class="tl-body"><span class="tl-org">CEA, Saclay</span><span class="tl-role">High-school research internship</span><span class="tl-detail">Visits of the SOLEIL synchrotron, the JWST mirror workshop and the NeuroSpin neuroimaging center</span></div></div></div>
 </div>
 <div class="skills">
 <div class="skill"><div class="skill-head"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"></path></svg></div><span>Code</span></div>

@@ -564,6 +564,21 @@ function boot() {
     }, { threshold: 0.6 });
     cards.forEach(function (pair) { io.observe(byId(pair[0]).querySelector('canvas')); });
   }
+  // AMP card: the video plays like the canvas figures (hover / focus, or on screen for touch).
+  var vid = byId('amp-vid'), ampCard = byId('card-amp');
+  if (vid && ampCard && !reduced) {
+    var play = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    var pause = function () { vid.pause(); };
+    ampCard.addEventListener('mouseenter', play); ampCard.addEventListener('mouseleave', pause);
+    ampCard.addEventListener('focusin', play); ampCard.addEventListener('focusout', pause);
+    if (touch && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { (e.isIntersecting ? play : pause)(); });
+      }, { threshold: 0.6 }).observe(vid);
+    }
+  } else if (vid) {
+    vid.controls = true;
+  }
   c.componentDidMount();
 }
 
